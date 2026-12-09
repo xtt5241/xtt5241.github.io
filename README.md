@@ -1,6 +1,9 @@
 # 学术主页（GitHub Pages）
 
-jekdoc 风格的单页静态学术主页，零依赖，直接由 GitHub Pages 托管。
+jemdoc 风格的单页静态学术主页，零依赖，由 GitHub Pages 托管。
+
+- **线上地址**：https://xtt5241.github.io/
+- **仓库**：https://github.com/xtt5241/xtt5241.github.io （用户站仓库，main 分支根目录）
 
 ## 本地预览
 
@@ -26,34 +29,35 @@ python3 -m http.server 8000
 
 改完用 `grep -n TODO index.html` 确认没有遗漏。
 
-## 发布到 GitHub Pages
-
-你已经有用户站 `xtt5241.github.io`（Next.js 博客），学术页不能再占用同名仓库。
-推荐单独建一个 `academic` 仓库，发布在 `https://xtt5241.github.io/academic/`：
-
-1. 在 GitHub 新建公开仓库 `academic`（不要勾选 README / .gitignore）。
-2. 本目录已经 `git init` 并完成首次提交，直接推送：
+## 日常更新
 
 ```bash
 cd ~/Desktop/学术主页
-git remote add origin git@github.com:xtt5241/academic.git
-git push -u origin main
+git add -A
+git commit -m "update homepage"
+git push
 ```
 
-3. 仓库 **Settings → Pages → Build and deployment → Source** 选 `Deploy from a branch`，
-   Branch 选 `main`，目录选 `/ (root)`，保存。
-4. 等 1～2 分钟，访问 `https://xtt5241.github.io/academic/`。
+推送到 `main` 后 GitHub Pages 会自动重新构建，1～2 分钟生效。
 
-之后每次改完 `git add -A && git commit -m "update" && git push` 即可，Pages 会自动重新发布。
+Pages 配置：Settings → Pages → Source 为 `Deploy from a branch`，分支 `main`、目录 `/ (root)`。
+
+## 站点变更记录
+
+- 2026-12-09：学术主页上线根域名 `https://xtt5241.github.io/`。
+  原 Next.js 博客仓库已重命名为 **`xtt5241-blog-legacy`** 并设为 **私有**（内容完整保留，只是不再发布）。
+  博客页面中的站内 Blog 链接已从学术页移除。
+
+### 如果以后想恢复博客
+
+1. 把学术页仓库改名（例如 `academic`），或在账号下另选承载仓库；
+2. 把 `xtt5241-blog-legacy` 改回 `xtt5241.github.io`、设为 Public；
+3. 重新开启 Pages（博客原来用 GitHub Actions 构建）。
 
 ## 备选方案
 
-- **并入现有博客**：把本目录内容放到博客仓库 Next.js 的 `public/academic/` 下，随博客一起构建。
-  缺点是受博客构建流程约束，升级博客框架时容易出问题。
-- **根域名**：如果想把学术页放在 `xtt5241.github.io/` 根路径，需要把它合并进现有博客站点，
-  或者换自定义域名 + 子域名（如 `academic.example.com`）。不推荐为此改动现有博客。
-- **用现成模板**：`academicpages/academicpages.github.io`（Jekyll，功能多）、`alshedivat/al-folio`（Jekyll，样式新）。
-  功能比本页多，但依赖 Ruby 构建，维护成本高。对单页主页来说没必要。
+- **并入博客**：把本目录内容放到 Next.js 的 `public/` 下随博客构建，但会受构建流程约束。
+- **现成模板**：`academicpages/academicpages.github.io`（Jekyll）、`alshedivat/al-folio`（Jekyll），功能多但需要 Ruby 构建。
 
 ## 文件结构
 
