@@ -1,0 +1,164 @@
+/* Academic homepage — jemdoc-inspired, self-contained, no external dependencies. */
+
+:root {
+  --accent: #527bbd;
+  --link: #224b8d;
+  --rule: #aaaaaa;
+  --muted: #666666;
+}
+
+* { box-sizing: border-box; }
+
+html { background-color: #eeeeee; }
+
+body {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", "Songti SC", "STSong", serif;
+  font-size: 16px;
+  line-height: 1.55;
+  color: #111111;
+}
+
+.page {
+  max-width: 940px;
+  margin: 32px auto;
+  background: #ffffff;
+  padding: 8px 56px 28px;
+}
+
+a {
+  color: var(--link);
+  text-decoration: none;
+}
+
+a:hover {
+  border-bottom: 1px dotted #888888;
+}
+
+/* ---------- header ---------- */
+
+.intro {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 40px;
+  padding-top: 14px;
+}
+
+.intro-text { flex: 1 1 auto; }
+
+.name {
+  margin: 0 0 .35em;
+  font-size: 2.05rem;
+  font-weight: normal;
+  color: var(--accent);
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: .25em;
+}
+
+.role {
+  margin: .1em 0 .35em;
+  font-size: 1.12rem;
+  font-weight: bold;
+}
+
+.affil, .links {
+  margin: .25em 0;
+}
+
+.photo {
+  width: 200px;
+  height: auto;
+  flex: 0 0 auto;
+  border: 1px solid #dddddd;
+}
+
+/* ---------- sections ---------- */
+
+h2 {
+  margin: 1.6em 0 .55em;
+  padding-bottom: .2em;
+  font-size: 1.28rem;
+  font-weight: bold;
+  color: var(--accent);
+  border-bottom: 1px solid var(--rule);
+}
+
+p { margin: 0 0 .8em; }
+
+.justify { text-align: justify; }
+
+ul {
+  margin: .2em 0 .9em;
+  padding-left: 1.4em;
+}
+
+li { margin-bottom: .35em; }
+
+/* ---------- news ---------- */
+
+.news .date {
+  display: inline-block;
+  min-width: 4.2em;
+  font-weight: bold;
+  color: var(--muted);
+}
+
+/* ---------- publications ---------- */
+
+.pubs li { margin-bottom: .75em; }
+
+.pub-title { font-weight: bold; }
+
+/* ---------- education ---------- */
+
+table.edu {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+table.edu td {
+  padding: .3em 0;
+  vertical-align: top;
+}
+
+table.edu .when {
+  width: 11em;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* ---------- footer ---------- */
+
+footer {
+  margin-top: 3em;
+  padding-top: .6em;
+  border-top: 1px solid #cccccc;
+  font-size: .85em;
+  color: #999999;
+}
+
+/* ---------- small screens ---------- */
+
+@media (max-width: 720px) {
+  .page {
+    margin: 0;
+    padding: 20px 22px 24px;
+  }
+  .intro {
+    flex-direction: column-reverse;
+    gap: 18px;
+  }
+  .photo { width: 140px; }
+  .name { font-size: 1.7rem; }
+  table.edu .when { width: auto; display: block; color: var(--muted); }
+  table.edu td { display: block; }
+}
+
+/* ---------- print ---------- */
+
+@media print {
+  html { background: #ffffff; }
+  .page { margin: 0; max-width: none; padding: 0; }
+  a { color: #000000; }
+}
